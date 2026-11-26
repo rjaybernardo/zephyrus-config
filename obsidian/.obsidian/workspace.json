@@ -1,0 +1,310 @@
+{
+  "main": {
+    "id": "8b1a2bfe39b2f309",
+    "type": "split",
+    "children": [
+      {
+        "id": "c5f690a6f38389d9",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "54e039bd494e81ac",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "zehpyrus/Workflow/05 AI Sessions/Codex/Obsidian apps/QuickAdd.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "QuickAdd"
+            }
+          },
+          {
+            "id": "427886490adc68fd",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "zehpyrus/Workflow/03 Learning/Topics/Obsidian & PKM/Obsidian Cheat Sheet.md",
+                "mode": "preview",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Obsidian Cheat Sheet"
+            }
+          },
+          {
+            "id": "0148e289c56d4f4e",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "zehpyrus/Workflow/05 AI Sessions/Codex/Obsidian apps/QuickAdd.md",
+                "mode": "preview",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "QuickAdd"
+            }
+          }
+        ],
+        "currentTab": 1
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "2d3ec78d278c219b",
+    "type": "split",
+    "children": [
+      {
+        "id": "37c62b985fe070c6",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "c26cc55865346f6a",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "a06da50b185f2be4",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "3d print",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "24e67e4f2506a0e3",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 331.06486892700195
+  },
+  "right": {
+    "id": "c016a3c16ee2b086",
+    "type": "split",
+    "children": [
+      {
+        "id": "ad0fc10a8c7558d6",
+        "type": "tabs",
+        "dimension": 34,
+        "children": [
+          {
+            "id": "b57b3338c88edd37",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "d7006e6e6581b779",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "cc035e82ec534135",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "02aa2e8ba18931cf",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "9408d0c31966ac53",
+            "type": "leaf",
+            "state": {
+              "type": "calendar",
+              "state": {},
+              "icon": "calendar-with-checkmark",
+              "title": "Calendar"
+            }
+          },
+          {
+            "id": "958b239fa1a6caae",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "zehpyrus/Workflow/05 AI Sessions/Codex/Obsidian apps/Tasks.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ],
+        "currentTab": 4
+      },
+      {
+        "id": "dacc6dc926f95a9e",
+        "type": "tabs",
+        "dimension": 66,
+        "children": [
+          {
+            "id": "70854879c61de64e",
+            "type": "leaf",
+            "state": {
+              "type": "focus-timer-view",
+              "state": {},
+              "icon": "timer",
+              "title": "Focus Timer"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "obsidian-spaced-repetition:Review flashcards": false,
+      "focus-timer:Open Focus Timer": false,
+      "note-mover-shortcut:Move current note": false,
+      "omnisearch:Omnisearch": false,
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false,
+      "obsidian-git:Open Git source control": false
+    }
+  },
+  "active": "427886490adc68fd",
+  "lastOpenFiles": [
+    "zehpyrus/Workflow/01 Planning/Daily Notes/2026-11-26.md",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Obsidian apps/QuickAdd.md",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Obsidian/10 Vim Mode and Vim Motions.md",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Ecommerce manager - shopify/03 - Store Operations and Growth/09 - Shopify SEO and Search Console.md",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Ecommerce manager - shopify/03 - Store Operations and Growth/11 - Email and SMS Automations.md",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Ecommerce manager - shopify/04 - Apps and Shopify Plus/17 - Shopify Apps and Admin GraphQL.md",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Ecommerce manager - shopify/06 - Projects and Interview Prep/21 - Remote Handoff and Portfolio Practice.md",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Ecommerce manager - shopify/05 - Theme Development and Releases/14 - Responsive JavaScript and Cart Debugging.md",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Ecommerce manager - shopify/03 - Store Operations and Growth/03 - Product Pages Landing Pages and Merchandising.md",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Ecommerce manager - shopify/05 - Theme Development and Releases/16 - Git and Theme Release QA.md",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Ecommerce manager - shopify/06 - Projects and Interview Prep/32 - Shopify Manager and Developer Job Practice Plan.md",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Ecommerce manager - shopify/04 - Apps and Shopify Plus/Metafields and Metaobjects - Click by Click.md",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Ecommerce manager - shopify/05 - Theme Development and Releases/24 - Capstone - Ship a Storefront and Integration Change.md",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Ecommerce manager - shopify/05 - Theme Development and Releases/30 - Shopify Theme CI-CD from Commit to Rollback.md",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Ecommerce manager - shopify/05 - Theme Development and Releases/13 - Liquid and Theme Sections.md",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Obsidian/13 Custom Hotkeys.md",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Ecommerce manager - shopify/05 - Theme Development and Releases/Liquid Code Examples - Follow a Product Price.md",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Ecommerce manager - shopify/06 - Projects and Interview Prep/Spaced Repetition/07 - Theme Development and Liquid Flashcards.md",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Obsidian/14 Page Preview.md",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Obsidian/15 Bullet Journaling.md",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Obsidian apps/Spaced Repetition.md",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Obsidian apps/readme.md",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Obsidian apps/Tasks.md",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Ecommerce manager - shopify/06 - Projects and Interview Prep/Spaced Repetition/Course 08 - Practice Gym.md",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Ecommerce manager - shopify/06 - Projects and Interview Prep/Spaced Repetition/Course 07 - My Shopify Projects.md",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Ecommerce manager - shopify/06 - Projects and Interview Prep/Spaced Repetition/Course 06 - Projects and Interview Prep.md",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Ecommerce manager - shopify/06 - Projects and Interview Prep/Spaced Repetition",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Obsidian apps/Screenshots/tasks-source-note.png",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Obsidian apps/Screenshots/tasks-query-result.png",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Obsidian apps/Screenshots/tasks-edit-task.png",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Obsidian apps/Screenshots/spaced-repetition-rating.png",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Obsidian apps/Screenshots/spaced-repetition-question.png",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Obsidian apps/Screenshots/spaced-repetition-note.png",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Obsidian apps/Screenshots/quickadd-settings.png",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Obsidian apps/Screenshots/quickadd-result.png",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Obsidian apps/Screenshots/quickadd-prompt.png",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Obsidian apps/Screenshots/quickadd-capture-settings.png",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Obsidian apps/Screenshots",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Obsidian apps",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Ecommerce manager - shopify/Today’s Shopify Study.canvas",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Ecommerce manager - shopify/07 - My Shopify Projects/Canvases/52 - Checkout Concierge - From Extension to Order Note - Flow.canvas",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Ecommerce manager - shopify/07 - My Shopify Projects/Canvases/51 - Inventory Forecasting - From Stock to Reorder - Flow.canvas",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Ecommerce manager - shopify/07 - My Shopify Projects/Canvases/50 - Shipping Cost Optimizer - From Parcel to Rate - Flow.canvas",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Ecommerce manager - shopify/07 - My Shopify Projects/Canvases/49 - Bulk Product Editor - From Preview to Undo - Flow.canvas",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Ecommerce manager - shopify/07 - My Shopify Projects/Canvases/48 - Returns Management System - From Request to Refund - Flow.canvas",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Ecommerce manager - shopify/07 - My Shopify Projects/Canvases/47 - Smart Discount Manager - From Form to Checkout - Flow.canvas",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Ecommerce manager - shopify/07 - My Shopify Projects/Canvases/46 - Create and Run a Shopify App on CachyOS - Flow.canvas",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Ecommerce manager - shopify/07 - My Shopify Projects/Canvases/45 - My Shopify Portfolio Learning Path - Flow.canvas",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Ecommerce manager - shopify/07 - My Shopify Projects/Canvases",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Ecommerce manager - shopify/07 - My Shopify Projects",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Ecommerce manager - shopify/tutorial-assets/portfolio-projects",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Ecommerce manager - shopify/tutorial-assets/quick-facts",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Ecommerce manager - shopify/06 - Projects and Interview Prep/Canvases/44 - Jay Shopify Job Readiness Guide - Flow.canvas",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Ecommerce manager - shopify/tutorial-assets/webhooks",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Ecommerce manager - shopify/practice-data/webhook_visual_demo.py",
+    "zehpyrus/Workflow/05 AI Sessions/Codex/Ecommerce manager - shopify/practice-data/external-automation/warehouse-queue-sample.json"
+  ]
+}

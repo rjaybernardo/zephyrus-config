@@ -1,0 +1,109 @@
+{
+  "settings": {
+    "triggers": {
+      "enablePeriodicMovement": false,
+      "periodicMovementInterval": 5,
+      "enableOnEditTrigger": true
+    },
+    "filters": {
+      "filter": []
+    },
+    "retentionPolicy": {
+      "value": 30,
+      "unit": "days"
+    },
+    "rulesV2": [
+      {
+        "id": "sandbox-to-topics",
+        "name": "Sandbox to Topics",
+        "destination": "zehpyrus/Workflow/03 Learning/Topics",
+        "aggregation": "all",
+        "triggers": [
+          {
+            "criteriaType": "folder",
+            "operator": "is",
+            "value": "zehpyrus/Workflow/00 Sandbox"
+          },
+          {
+            "criteriaType": "tag",
+            "operator": "includes item",
+            "value": "#move/topic"
+          },
+          {
+            "criteriaType": "tag",
+            "operator": "does not include item",
+            "value": "#move/project"
+          }
+        ],
+        "active": true,
+        "createDestinationFolder": false
+      },
+      {
+        "id": "sandbox-to-projects",
+        "name": "Sandbox to Projects",
+        "destination": "zehpyrus/Workflow/02 Projects",
+        "aggregation": "all",
+        "triggers": [
+          {
+            "criteriaType": "folder",
+            "operator": "is",
+            "value": "zehpyrus/Workflow/00 Sandbox"
+          },
+          {
+            "criteriaType": "tag",
+            "operator": "includes item",
+            "value": "#move/project"
+          },
+          {
+            "criteriaType": "tag",
+            "operator": "does not include item",
+            "value": "#move/topic"
+          }
+        ],
+        "active": true,
+        "createDestinationFolder": false
+      }
+    ],
+    "createMissingDestinationFolders": false,
+    "attachments": {
+      "moveWithNote": false,
+      "skipSharedAttachments": true,
+      "deleteEmptyAssetFolders": false
+    },
+    "conflictResolution": {
+      "strategy": "skip"
+    },
+    "enableRuleEvaluationCache": true,
+    "enableVaultIndexCache": true,
+    "enablePerformanceDebug": false,
+    "showReleaseNotesOnUpdate": true
+  },
+  "history": {
+    "history": [
+      {
+        "sourcePath": "zehpyrus/Workflow/00 Sandbox/Sandbox routing check e0b0b161c4-1.md",
+        "destinationPath": "zehpyrus/Workflow/02 Projects/Sandbox routing check e0b0b161c4-1.md",
+        "fileName": "Sandbox routing check e0b0b161c4-1.md",
+        "ruleName": "Sandbox to Projects",
+        "id": "28de8e54-4a03-4904-9125-d8cff08c15dc",
+        "timestamp": 1795627320570,
+        "operationType": "single"
+      },
+      {
+        "sourcePath": "zehpyrus/Workflow/00 Sandbox/Sandbox routing check e0b0b161c4-0.md",
+        "destinationPath": "zehpyrus/Workflow/03 Learning/Topics/Sandbox routing check e0b0b161c4-0.md",
+        "fileName": "Sandbox routing check e0b0b161c4-0.md",
+        "ruleName": "Sandbox to Topics",
+        "id": "59d1c488-e1ac-45eb-936d-431ea88c99ec",
+        "timestamp": 1795627317175,
+        "operationType": "single"
+      }
+    ],
+    "bulkOperations": []
+  },
+  "conflictSkipCache": {
+    "entries": []
+  },
+  "lastSeenVersion": "1.4.2",
+  "schemaVersion": 1
+}

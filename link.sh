@@ -33,8 +33,8 @@ LINKS=(
     "systemd/user/vectorcode-chroma.service:.config/systemd/user/vectorcode-chroma.service"
 )
 
-# repo files that are used in place, not linked (the nvim config itself, sudo scripts, ...)
-NOT_LINKED=(lua/ queries/ init.lua nvim-pack-lock.json system/ packages/ ai/ .gitignore .editorconfig link.sh)
+# Repo files that don't need a link, including the Obsidian backup snapshot.
+NOT_LINKED=(lua/ queries/ init.lua nvim-pack-lock.json system/ packages/ ai/ obsidian/ .gitignore .editorconfig link.sh)
 
 mode=install
 case ${1:-} in

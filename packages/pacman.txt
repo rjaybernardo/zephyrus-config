@@ -1,6 +1,5 @@
 7zip
 accountsservice
-alacritty
 alsa-firmware
 alsa-plugins
 alsa-utils
@@ -42,7 +41,6 @@ cachyos-v4-mirrorlist
 cachyos-wallpapers
 cachyos-zsh-config
 cantarell-fonts
-chromium
 chwd
 cpupower
 cryptsetup
@@ -132,7 +130,6 @@ networkmanager
 networkmanager-openvpn
 nfs-utils
 nilfs-utils
-noctalia-greeter
 nodejs
 noto-fonts
 noto-fonts-cjk

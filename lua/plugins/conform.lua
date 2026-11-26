@@ -26,12 +26,15 @@ end
 
 -- Prefer the project's plugin, fall back to a globally installed one.
 local function find_liquid_plugin(dirname)
-	local node_modules = vim.fs.find("node_modules", { path = dirname, upward = true })[1]
-	for _, root in ipairs({ node_modules, get_npm_global_root() }) do
-		local path = root and (root .. "/" .. LIQUID_PLUGIN)
-		if path and vim.uv.fs_stat(path) then
-			return path
-		end
+	local plugin = vim.fs.find("node_modules/" .. LIQUID_PLUGIN, { path = dirname, upward = true })[1]
+	if plugin then
+		return plugin
+	end
+
+	local root = get_npm_global_root()
+	local path = root and (root .. "/" .. LIQUID_PLUGIN)
+	if path and vim.uv.fs_stat(path) then
+		return path
 	end
 end
 

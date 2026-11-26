@@ -143,7 +143,7 @@ image/heif=org.kde.gwenview.desktop
 image/x-icon=org.kde.gwenview.desktop
 image/jxl=org.kde.gwenview.desktop
 # PDF: LibreOffice Draw
-application/pdf=libreoffice-draw.desktop
+application/pdf=ai.storyteller.pdfcraft.desktop
 # Office: LibreOffice
 application/clarisworks=libreoffice-writer.desktop
 application/docbook+xml=libreoffice-writer.desktop

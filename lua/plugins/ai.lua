@@ -32,94 +32,191 @@ end
 -- VectorCode RAG ("RAG: <question>" in the chat)
 -- --------------------------------------------------------------------------
 
--- Nearest folder with .vectorcode, else .git, else cwd.
-local function vectorcode_project_root()
-	local start = vim.api.nvim_buf_get_name(0)
-	if start == "" or vim.bo.buftype ~= "" then
+local RAG_MAX_CHARS = 12000
+local RAG_TIMEOUT_MS = 20000
+local chat_project_roots = setmetatable({}, { __mode = "k" })
+
+local function vectorcode_project_root(context)
+	if not context then
+		context = { path = vim.api.nvim_buf_get_name(0), buftype = vim.bo.buftype }
+	end
+
+	local start
+	if context.buftype == "" and context.path and context.path ~= "" then
+		start = vim.fs.dirname(context.path)
+	elseif context.winnr and vim.api.nvim_win_is_valid(context.winnr) then
+		start = vim.api.nvim_win_call(context.winnr, vim.fn.getcwd)
+	else
 		start = vim.fn.getcwd()
 	end
 
-	local found = vim.fs.root(start, { ".vectorcode" }) or vim.fs.root(start, { ".git" }) or vim.fn.getcwd()
-	return (vim.fn.fnamemodify(found, ":p"):gsub("/$", ""))
+	return vim.fs.root(start, { ".vectorcode", ".git" }) or start
 end
 
-local function vectorcode_rag_prompt(message)
-	local marker = "RAG:"
-	if not message:find(marker, 1, true) then
-		return message
+local function format_vectorcode_chunks(root, chunks)
+	local excerpts = {}
+	local remaining = RAG_MAX_CHARS
+	local root_prefix = root == "/" and root or root .. "/"
+
+	for _, match in ipairs(chunks) do
+		if type(match) == "table" and type(match.path) == "string" and type(match.chunk) == "string" then
+			local path = vim.fs.normalize(vim.fs.joinpath(root, match.path), { expand_env = false })
+			local stat = vim.startswith(path, root_prefix) and vim.uv.fs_stat(path)
+			if stat and stat.type == "file" and match.chunk ~= "" then
+				local line = type(match.start_line) == "number" and (":" .. (match.start_line + 1)) or ""
+				local excerpt = ("Path: %s%s\n%s"):format(match.path, line, match.chunk)
+				local size = vim.fn.strchars(excerpt)
+				if size > remaining then
+					local marker = "\n[Retrieved context truncated]"
+					table.insert(excerpts, vim.fn.strcharpart(excerpt, 0, remaining - #marker) .. marker)
+					break
+				end
+				table.insert(excerpts, excerpt)
+				remaining = remaining - size - 2
+				if remaining <= 32 then
+					break
+				end
+			end
+		end
 	end
 
-	local query = vim.trim((message:gsub("^%s*" .. vim.pesc(marker) .. "%s*", "", 1)))
-	if query == "" then
-		return message
-	end
+	return table.concat(excerpts, "\n\n")
+end
 
-	local failed = "RAG FAILED. VectorCode could not query the repository.\n\nUSER QUESTION: " .. query
+local function vectorcode_query(root, query, count, callback)
+	local cmd = {
+		"vectorcode",
+		"query",
+		"--project_root",
+		root,
+		"--pipe",
+		"-n",
+		tostring(count),
+		"--include",
+		"path",
+		"chunk",
+		"--",
+		query,
+	}
 
-	if vim.fn.executable("vectorcode") ~= 1 then
-		notify("vectorcode is not on PATH.", vim.log.levels.ERROR, "CodeCompanion RAG")
-		return "RAG FAILED. VectorCode is not installed.\n\nUSER QUESTION: " .. query
-	end
-
-	local project_root = vectorcode_project_root()
-
-	local ran, result = pcall(function()
-		return vim.system(
-			{ "vectorcode", "--project_root", project_root, "--no_stderr", "query", "-n", "5", query },
-			{ cwd = project_root, text = true }
-		):wait(120000)
-	end)
-
-	if not ran or not result then
-		notify("VectorCode could not be started:\n" .. tostring(result), vim.log.levels.ERROR, "CodeCompanion RAG")
-		return failed
-	end
-
-	local retrieved = vim.trim(result.stdout or "")
-
-	-- VectorCode can segfault on exit AFTER printing valid results,
-	-- so only treat a non-zero exit as failure when nothing came back.
-	if retrieved == "" then
-		if result.code ~= 0 then
-			local stderr = vim.trim(result.stderr or "")
-			-- Queries need both the Chroma server (port 8100) and Ollama,
-			-- which embeds the question even when chat runs on Claude.
-			notify(
-				("VectorCode query failed (exit %d)\nProject: %s%s\n\nCheck: ai-status (Ollama) and rag-db-status (ChromaDB)"):format(
-					result.code,
-					project_root,
-					stderr ~= "" and ("\n" .. stderr) or ""
-				),
-				vim.log.levels.ERROR,
-				"CodeCompanion RAG"
-			)
-			return failed
+	local on_exit = vim.schedule_wrap(function(result)
+		if result.code == 124 then
+			return callback(nil, ("VectorCode timed out after %d seconds."):format(RAG_TIMEOUT_MS / 1000))
 		end
 
-		notify(
-			"No VectorCode results.\nProject: "
-				.. project_root
-				.. "\nIn that folder run: llm-rag-config (first time only), then llm-rag-index.",
-			vim.log.levels.WARN,
-			"CodeCompanion RAG"
+		-- The CLI can crash on exit after writing a complete result.
+		local ok, chunks = pcall(vim.json.decode, result.stdout or "")
+		if ok and vim.islist(chunks) then
+			local context = format_vectorcode_chunks(root, chunks)
+			if context == "" then
+				return callback(nil, "VectorCode found no matching chunks from existing files.")
+			end
+			return callback(context)
+		end
+
+		local stderr = vim.trim(result.stderr or "")
+		if stderr:find("no existing collection", 1, true) then
+			return callback(nil, "This project has no VectorCode index. Run llm-rag-config and llm-rag-index.")
+		end
+		local detail = stderr == "" and ("exit %d"):format(result.code) or vim.fn.strcharpart(stderr, 0, 500)
+		return callback(
+			nil,
+			"VectorCode query failed: " .. detail .. "\nCheck Ollama and Chroma with ai-status and rag-db-status."
 		)
-		return "RAG returned no indexed repository context.\n\nUSER QUESTION: " .. query
+	end)
+
+	local ok, job = pcall(vim.system, cmd, {
+		cwd = root,
+		text = true,
+		timeout = RAG_TIMEOUT_MS,
+	}, on_exit)
+	if not ok then
+		vim.schedule(function()
+			callback(nil, "Could not start VectorCode: " .. tostring(job))
+		end)
+		return nil
+	end
+	return job
+end
+
+local function rag_question(message)
+	local question = message and message:match("^%s*RAG:%s*(%S.*)")
+	return question and vim.trim(question)
+end
+
+-- The decorator is synchronous. Supply its context only during the resumed submission.
+local prepared_rag
+local function vectorcode_rag_prompt(message, _, buffer_context)
+	local query = rag_question(message)
+	if not prepared_rag or prepared_rag.chat.buffer_context ~= buffer_context or not query then
+		return message
 	end
 
-	notify("RAG retrieved " .. #retrieved .. " characters of context", vim.log.levels.INFO, "CodeCompanion RAG")
+	local context = prepared_rag.context
+	if context then
+		return "RAG REPOSITORY CONTEXT\nUse these excerpts for repository facts. State when they do not answer the question.\n\n"
+			.. context
+			.. "\n\nUSER QUESTION\n"
+			.. query
+	end
+	return "RAG returned no repository context. Treat repository details as unverified.\n\nUSER QUESTION\n" .. query
+end
 
-	return table.concat({
-		"RAG REPOSITORY CONTEXT",
-		"======================",
-		"Use the following retrieved repository context as the source of truth.",
-		"Do not invent repository facts that are not present below.",
-		"",
-		retrieved,
-		"",
-		"USER QUESTION",
-		"=============",
-		query,
-	}, "\n")
+local function register_vectorcode_chat(chat)
+	local root = vectorcode_project_root(chat.buffer_context)
+	chat_project_roots[chat] = root
+
+	chat:add_callback("on_before_submit", function()
+		if prepared_rag and prepared_rag.chat == chat then
+			return
+		end
+
+		local message = require("codecompanion.interactions.chat.parser").messages(chat, chat.header_line)
+		local question = message and rag_question(message.content)
+		if not question then
+			return
+		end
+
+		local tick = vim.api.nvim_buf_get_changedtick(chat.bufnr)
+		local adapter = chat.adapter
+		local request = {}
+		request.cancel = function()
+			if request.job and not request.job:is_closing() then
+				request.job:kill(15)
+			end
+		end
+
+		chat.current_request = request
+		notify("Searching the project index…", vim.log.levels.INFO, "CodeCompanion RAG")
+		request.job = vectorcode_query(root, question, 5, function(context, err)
+			if chat.current_request ~= request then
+				return
+			end
+			chat.current_request = nil
+
+			-- Leave an edited draft in the buffer for the user to submit again.
+			if not vim.api.nvim_buf_is_loaded(chat.bufnr)
+				or vim.api.nvim_buf_get_changedtick(chat.bufnr) ~= tick
+				or chat.adapter ~= adapter
+			then
+				return
+			end
+
+			if err then
+				notify(err, vim.log.levels.WARN, "CodeCompanion RAG")
+			end
+
+			prepared_rag = { chat = chat, context = context }
+			local ok, submit_err = pcall(vim.api.nvim_buf_call, chat.bufnr, function()
+				chat:submit()
+			end)
+			prepared_rag = nil
+			if not ok then
+				notify(tostring(submit_err), vim.log.levels.ERROR, "CodeCompanion RAG")
+			end
+		end)
+		return false
+	end)
 end
 
 -- --------------------------------------------------------------------------
@@ -279,46 +376,24 @@ local semantic_search_tool = {
 		return {
 			name = "semantic_search",
 			cmds = {
-				function(_, args, opts)
+				function(tools, args, opts)
 					local query = vim.trim(args.query or "")
 					if query == "" then
 						return { status = "error", data = "query is required" }
 					end
-					local root = vectorcode_project_root()
-					local ran, job = pcall(vim.system, {
-						"vectorcode",
-						"--project_root",
-						root,
-						"--no_stderr",
-						"query",
-						"-n",
-						tostring(math.min(tonumber(args.count) or 5, 10)),
-						query,
-					}, { cwd = root, text = true }, function(result)
-						-- Same as RAG: a segfault on exit after valid output is not a failure.
-						local out = vim.trim(result.stdout or "")
-						vim.schedule(function()
-							if out ~= "" then
-								opts.output_cb({ status = "success", data = out })
-							elseif result.code ~= 0 then
-								opts.output_cb({
-									status = "error",
-									data = ("vectorcode failed (exit %d). Ollama and the Chroma server must be running (ai-on)."):format(
-										result.code
-									),
-								})
-							else
-								opts.output_cb({
-									status = "success",
-									data = "No results: this project is not indexed. Use grep_search instead.",
-								})
-							end
-						end)
+
+					local root = chat_project_roots[tools.chat] or vectorcode_project_root(tools.chat.buffer_context)
+					local count = math.floor(math.max(1, math.min(tonumber(args.count) or 5, 10)))
+					local job = vectorcode_query(root, query, count, function(context, err)
+						if context then
+							opts.output_cb({ status = "success", data = context })
+						else
+							opts.output_cb({ status = "error", data = err .. " Try grep_search for exact matches." })
+						end
 					end)
-					if not ran then
-						return { status = "error", data = "vectorcode could not be started: " .. tostring(job) }
+					if job then
+						opts.register_job(job)
 					end
-					opts.register_job(job)
 				end,
 			},
 			schema = {
@@ -752,6 +827,17 @@ end, { silent = true, desc = "Focus AI chat" })
 -- --------------------------------------------------------------------------
 
 local group = vim.api.nvim_create_augroup("user_codecompanion", { clear = true })
+
+vim.api.nvim_create_autocmd("User", {
+	group = group,
+	pattern = "CodeCompanionChatCreated",
+	callback = function(event)
+		local chat = codecompanion.buf_get_chat(event.data.bufnr)
+		if chat then
+			register_vectorcode_chat(chat)
+		end
+	end,
+})
 
 vim.api.nvim_create_autocmd("User", {
 	group = group,

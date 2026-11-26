@@ -101,6 +101,8 @@ alias cls="clear"
 alias ..="cd .."
 alias ...="cd ../.."
 alias v="nvim"
+#: Practice typing speed and accuracy (ttyper -w 25 for a short test)
+alias ttyper='command ttyper'
 
 
 # =========================================================
@@ -1415,8 +1417,25 @@ alias updates="python3 ~/Documents/automation/update_check.py"      # pending up
 alias diskcheck="python3 ~/Documents/automation/disk_check.py"      # disk usage, biggest folders if over 85%
 alias cs="python3 ~/Documents/automation/claude_session.py"          # cs list | save <proj> | resume <proj> [goal] | new <path> | open <proj>
 alias cmds="python3 ~/Documents/automation/zsh_commands.py"          # list my aliases/functions (cmds <word> to filter, -w for definitions)
+#: affiliate <name>: create product folders, shot list, script, and editing plan
+alias affiliate='/home/rjaybernardo/Documents/affiliate-videos/bin/affiliate'
 #: Check/repair dotfile symlinks into ~/.config/nvim (dotlink --check, dotlink -n = dry run)
 alias dotlink="~/.config/nvim/link.sh"
 export PATH="$HOME/bin:$PATH"
 # Private keys (not in git)
 [[ -f "$HOME/.zshrc.secrets" ]] && source "$HOME/.zshrc.secrets"
+
+# Lumix LX100 wireless transfer setup
+alias lumix='bash /home/rjaybernardo/Documents/Lumix/setup-lumix.sh'
+
+# Start and stop the Lumix wireless receiver
+alias lumix-on='bash /home/rjaybernardo/Documents/Lumix/setup-lumix.sh'
+alias lumix-off='sudo systemctl stop smb.service nmb.service'
+
+# LX100 Wi-Fi remote control
+alias lumix-remote='bash /home/rjaybernardo/Documents/Lumix/lumix-remote.sh'
+
+#: Read PDF aloud offline: pdfread "file.pdf" (Kokoro voices)
+function pdfread() {
+    /usr/bin/python3 /home/rjaybernardo/Documents/pdf-reader/reader.py "$@"
+}
