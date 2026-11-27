@@ -78,6 +78,22 @@ fi
 
 
 # =========================================================
+# TMUX
+# =========================================================
+
+#: tmux coding | Open or reconnect to the saved 75/25 workspace.
+#: Ctrl+b then % | Split vertically (side by side).
+#: Ctrl+b then " | Split horizontally (top and bottom).
+#: tmux kill-server | Exit tmux and stop all its sessions and their programs.
+tmux() {
+    if [[ $# -eq 1 && $1 == coding ]]; then
+        command tmux new-session -A -s coding
+    else
+        command tmux "$@"
+    fi
+}
+
+# =========================================================
 # MODERN CLI REPLACEMENTS
 # =========================================================
 
@@ -1421,6 +1437,7 @@ alias cmds="python3 ~/Documents/automation/zsh_commands.py"          # list my a
 alias affiliate='/home/rjaybernardo/Documents/affiliate-videos/bin/affiliate'
 #: Check/repair dotfile symlinks into ~/.config/nvim (dotlink --check, dotlink -n = dry run)
 alias dotlink="~/.config/nvim/link.sh"
+
 export PATH="$HOME/bin:$PATH"
 # Private keys (not in git)
 [[ -f "$HOME/.zshrc.secrets" ]] && source "$HOME/.zshrc.secrets"

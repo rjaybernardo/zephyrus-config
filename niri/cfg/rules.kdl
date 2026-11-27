@@ -44,9 +44,16 @@
         }
     }
 
-// Open FreeCAD tiled and maximized (not floating).
+// Open FreeCAD tools and dialogs at their floating size.
 window-rule {
-    match app-id="org.freecad.FreeCAD"
+    match app-id=r#"^org\.freecad\.FreeCAD$"#
+    open-floating true
+    open-maximized false
+}
+
+// The main FreeCAD editor keeps its maximized tiled layout.
+window-rule {
+    match app-id=r#"^org\.freecad\.FreeCAD$"# title=r#"(^| - )FreeCAD( [0-9]+(\.[0-9]+)*)?( \(Safe Mode\))?$"#
     open-floating false
     open-maximized true
 }
