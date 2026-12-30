@@ -1,7 +1,7 @@
 config_version = 14
 
 [accessibility]
-ui_scale = 0.95000000670552254
+ui_scale = 1.0
 
 [bar.default]
 background_opacity = 0.60999998636543751
@@ -98,7 +98,7 @@ widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-login-box@eDP-2" ]
         show_weather = true
 
 [shell]
-font_family = "JetBrains Mono"
+font_family = "Noto Sans"
 lang = "en"
 time_format = "{:%I:%M %p}"
 

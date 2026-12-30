@@ -2,3 +2,7 @@
 
 # VectorCode per-project index config (machine-local)
 .vectorcode/
+
+# Keep local model weights and partial downloads out of Git.
+*.gguf
+*.gguf.part

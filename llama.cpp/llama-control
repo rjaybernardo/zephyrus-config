@@ -1,0 +1,67 @@
+#!/usr/bin/bash
+set -euo pipefail
+unit=llama-qwen.service
+url=http://127.0.0.1:8081
+command_name=${0##*/}
+
+require_qwen_server() {
+    if ! systemctl --user is-active --quiet "$unit"; then
+        echo "Browser chat requires llama.cpp. Run llama-on first." >&2
+        return 1
+    fi
+    for ((attempt=0; attempt<30; attempt++)); do
+        if curl --noproxy '*' -fs --max-time 2 "$url/v1/models" |
+            jq -e 'any(.data[]?; .id == "qwen4-35b")' >/dev/null; then
+            return 0
+        fi
+        systemctl --user is-active --quiet "$unit" || break
+        sleep 1
+    done
+    echo "Qwen4 is unavailable. Check llama-logs for details." >&2
+    return 1
+}
+
+case "$command_name" in
+    llama|llama-chat)
+        if [[ ${1:-} == --help || ${1:-} == -h ]]; then
+            echo 'Usage: ai-chat [opening question]  ·  /new resets  ·  /exit quits  ·  llama-open opens browser chat'
+            exit 0
+        fi
+        exec /usr/bin/python3 "$HOME/.config/llama.cpp/chat.py" "$@"
+        ;;
+    llama-open)
+        require_qwen_server
+        systemctl --user start llama-browser-search.service
+        for attempt in {1..30}; do
+            if curl --noproxy '*' -fs --max-time 2 http://127.0.0.1:8082/health >/dev/null; then
+                exec xdg-open http://127.0.0.1:8082/
+            fi
+            sleep 0.2
+        done
+        echo "Browser search unavailable. Check systemctl --user status llama-browser-search" >&2
+        exit 1
+        ;;
+    llama-status)
+        printf 'llama.cpp (%s) — ' "$url"
+        systemctl --user is-active "$unit" || true
+        if systemctl --user is-active --quiet "$unit"; then
+            curl --noproxy '*' -fsS --max-time 3 "$url/health" || true
+            echo
+        fi
+        printf 'Ollama (http://127.0.0.1:11434) — '
+        if systemctl is-active ollama; then
+            ollama ps || true
+        fi
+        free -h
+        ;;
+    llama-logs) exec journalctl --user -u "$unit" -n 35 --no-pager ;;
+    llama-gpu) exec nvidia-smi ;;
+    llama-ask)
+        if (( $# == 0 )); then
+            echo 'Usage: llama-ask "Your question"' >&2
+            exit 2
+        fi
+        exec /usr/bin/python3 "$HOME/.config/llama.cpp/chat.py" --once "$@"
+        ;;
+    *) echo 'Commands: llama-on, ollama-on (Zsh), ai-off (Zsh), llama, llama-chat, llama-open, llama-ask, llama-status, llama-logs, llama-gpu' ;;
+esac

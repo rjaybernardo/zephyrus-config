@@ -11,8 +11,9 @@ binds {
     // ─── noctalia-shell keybinds ───
     // https://docs.noctalia.dev/getting-started/keybinds/
 
-    Mod+Shift+Slash { show-hotkey-overlay; }
-    Mod+Slash hotkey-overlay-title="My Shell Commands (cmds)" { spawn-sh "ghostty --gtk-single-instance=false --class=com.rjay.cmds --title='My commands' -e sh -c 'COLUMNS=$(tput cols) python3 ~/Documents/automation/zsh_commands.py | less -R'"; }
+    Mod+Shift+Slash hotkey-overlay-title="Niri Shortcuts" { spawn-sh "ghostty --gtk-single-instance=false --class=com.rjay.cmds --title='Niri Shortcuts' --font-size=12 -e sh -c 'COLUMNS=$(tput cols) python3 ~/Documents/automation/niri_shortcuts.py | less -R'"; }
+    Mod+Slash hotkey-overlay-title="General Shell Commands" { spawn-sh "ghostty --gtk-single-instance=false --class=com.rjay.cmds --title='My commands' --font-size=12 -e sh -c 'COLUMNS=$(tput cols) python3 ~/Documents/automation/zsh_commands.py --general | less -R'"; }
+    Mod+Ctrl+Slash hotkey-overlay-title="AI Automation Shortcuts" { spawn-sh "ghostty --gtk-single-instance=false --class=com.rjay.cmds --title='AI Automation' --font-size=12 -e sh -c 'COLUMNS=$(tput cols) python3 ~/Documents/automation/zsh_commands.py --ai | less -R'"; }
 
     // ─── Applications ───
     Mod+T hotkey-overlay-title="Open Terminal: Ghostty" { spawn "ghostty"; }
@@ -167,6 +168,9 @@ binds {
     CTRL+Shift+1 { screenshot; }
     CTRL+Shift+2 { screenshot-screen; }
     CTRL+Shift+3 { screenshot-window; }
+    Mod+Shift+4 hotkey-overlay-title="Screenshot: Save to Obsidian Images" {
+        spawn-sh "niri msg action screenshot --path \"$HOME/Documents/Obsidian/Zephyrus/zehpyrus/Images/Screenshot-$(date +%Y-%m-%d_%H-%M-%S_%N).png\"";
+    }
     Mod+Shift+A hotkey-overlay-title="Annotate Screenshot: satty (clipboard image, else newest screenshot)" { spawn-sh "o=~/Pictures/Screenshots/annotated-%Y-%m-%d_%H-%M-%S.png; if wl-paste --list-types | grep -qx image/png; then wl-paste -t image/png | satty -f - -o $o --copy-command wl-copy --init-tool arrow; else satty -f \"$(ls -t ~/Pictures/Screenshots/*.png | head -n1)\" -o $o --copy-command wl-copy --init-tool arrow; fi"; }
 
     // ─── Emergency Escape Key ───

@@ -24,6 +24,7 @@ import sys
 import time
 from datetime import datetime
 import urllib.request
+from power import keep_alive
 
 HOST = os.environ.get("OLLAMA_API_BASE", "http://127.0.0.1:11434")
 DIM, RESET = "\033[2m", "\033[0m"
@@ -121,7 +122,7 @@ def copy(text):
 
 
 def stream(model, messages):
-    body = json.dumps({"model": model, "messages": messages, "think": False}).encode()
+    body = json.dumps({"model": model, "messages": messages, "think": False, "keep_alive": keep_alive()}).encode()
     req = urllib.request.Request(f"{HOST}/api/chat", body, {"Content-Type": "application/json"})
     with urllib.request.urlopen(req) as resp:
         for line in resp:
@@ -274,7 +275,7 @@ def main():
     except EOFError:
         print()
     except (OSError, RuntimeError) as e:
-        sys.exit(f"qwen: can't reach Ollama ({e}) — try ai-on")
+        sys.exit(f"qwen: can't reach Ollama ({e}) — try ollama-on")
 
 
 if __name__ == "__main__":

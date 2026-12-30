@@ -13,11 +13,11 @@ wk.setup({
 })
 
 wk.add({
-	{ "<leader>c", group = "Code / AI" },
+	{ "<leader>c", group = "AI assistants" },
 	{ "<leader>m", group = "Markdown" },
 	{ "<leader>f", group = "Find (Telescope)" },
 	{ "<leader>i", group = "IoT (ESPHome)" },
-	{ "<leader>l", group = "Live Server / LazyGit" },
+	{ "<leader>l", group = "Shopify checks / Git / Live Server" },
 	{ "<leader>t", group = "Terminal" },
 	{ "<leader>u", group = "UI Toggles" },
 	{ "<leader>w", group = "Windows" },

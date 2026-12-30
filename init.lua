@@ -16,12 +16,12 @@ require("config.winbar")
 local plugin_modules = {
 	"colorscheme",
 	"mini",
-	"oil",
 	"neotree",
 	"treesitter",
 	"git",
 	"conform",
 	"telescope",
+	"shopify",
 	"lsp",
 	"completion",
 	"live-server",

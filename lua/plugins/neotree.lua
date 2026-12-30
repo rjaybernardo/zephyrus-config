@@ -21,8 +21,7 @@ neotree.setup({
 		},
 		follow_current_file = { enabled = true },
 		use_libuv_file_watcher = true,
-		-- Oil is the default directory handler
-		hijack_netrw_behavior = "disabled",
+		hijack_netrw_behavior = "open_default",
 	},
 
 	window = {

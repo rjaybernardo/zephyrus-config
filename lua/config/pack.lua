@@ -36,7 +36,6 @@ vim.pack.add({
 	{ src = gh("catppuccin/nvim"), name = "catppuccin" },
 
 	-- File explorers
-	gh("stevearc/oil.nvim"),
 	gh("MunifTanjim/nui.nvim"),
 	{ src = gh("nvim-neo-tree/neo-tree.nvim"), version = vim.version.range("3") },
 

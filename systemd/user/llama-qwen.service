@@ -1,0 +1,10 @@
+[Unit]
+Description=Local llama.cpp chat and API with Qwen4 35B A3B
+
+[Service]
+ExecStart=/usr/bin/bash %h/.config/llama.cpp/serve-qwen.sh
+NoNewPrivileges=yes
+WorkingDirectory=%h/AI/models/qwen/Qwen4-35B-A3B-UD-Q4_K_XL
+PrivateTmp=yes
+UMask=0077
+TimeoutStopSec=30
