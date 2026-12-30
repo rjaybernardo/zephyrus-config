@@ -1,0 +1,1 @@
+SUBSYSTEM=="power_supply", KERNEL=="ACAD", ACTION=="add|change", RUN+="/usr/local/lib/g14-cool"

@@ -68,3 +68,29 @@ sudo systemctl stop asusd
 sudo cp -a "$backup/asusd/." /etc/asusd/
 sudo systemctl start asusd
 ```
+
+## CPU limits and battery brightness
+
+After the ASUS setup, restore the [G14 cooling helper](../g14-cool) on a
+fresh GA403UV installation. It caps CPU frequency at 2.4 GHz on battery
+and 3.4 GHz on AC. When switching to battery it dims the panel to at most
+22%. Reconnecting power restores the previous level if you left it unchanged.
+The service runs at boot, the udev rule handles AC changes, and the post
+hook starts the service again after wake.
+
+```bash
+cd ~/.config/nvim
+grep -qx GA403UV /sys/class/dmi/id/board_name || exit 1
+sudo install -Dm755 system/g14-cool/g14-cool /usr/local/lib/g14-cool
+sudo install -Dm644 system/g14-cool/g14-cool.service /etc/systemd/system/g14-cool.service
+sudo install -Dm644 system/g14-cool/90-g14-cool.rules /etc/udev/rules.d/90-g14-cool.rules
+sudo install -Dm755 system/g14-cool/95-g14-cool /usr/lib/systemd/system-sleep/95-g14-cool
+sudo systemctl daemon-reload
+sudo udevadm control --reload-rules
+sudo systemctl enable --now g14-cool.service
+cat /sys/devices/system/cpu/cpufreq/policy*/scaling_max_freq | sort | uniq -c
+```
+
+Check for 2400000 on battery or 3400000 on AC. To undo on a fresh install,
+disable g14-cool.service, remove the four installed files, reload systemd
+and udev rules, and reboot to clear the CPU limits.

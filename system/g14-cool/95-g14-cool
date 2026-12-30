@@ -1,0 +1,4 @@
+#!/usr/bin/bash
+if [[ ${1-} == post ]]; then
+    /usr/bin/systemctl --no-block start g14-cool.service
+fi

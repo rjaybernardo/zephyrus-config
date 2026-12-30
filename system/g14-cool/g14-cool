@@ -1,0 +1,38 @@
+#!/usr/bin/bash
+# Apply on startup, AC transitions and wake. Keep user brightness changes.
+set -eu
+export PATH=/usr/bin LC_ALL=C
+umask 077
+[[ $(< /sys/class/dmi/id/board_name) == GA403UV ]] || exit 0
+exec 9>/run/g14-cool.lock
+flock -w 2 9
+ac=$(< /sys/class/power_supply/ACAD/online)
+state=/run/g14-cool.brightness
+panel=/sys/class/backlight/amdgpu_bl1
+case $ac in
+  0) ceiling=2400000 ;;
+  1) ceiling=3400000 ;;
+  *) exit 0 ;;
+esac
+if [[ ${1:-} == restore ]]; then
+    ac=1
+    ceiling=4001000
+fi
+for policy in /sys/devices/system/cpu/cpufreq/policy*; do
+    [[ -w $policy/scaling_max_freq ]] || continue
+    if [[ $(< "$policy/scaling_max_freq") != "$ceiling" ]]; then
+        echo "$ceiling" > "$policy/scaling_max_freq"
+    fi
+done
+[[ -w $panel/brightness ]] || exit 0
+current=$(< "$panel/brightness")
+if [[ $ac == 0 && ! -e $state ]]; then
+    target=$(( $(< "$panel/max_brightness") * 22 / 100 ))
+    (( current <= target )) && target=$current
+    echo "$current $target" > "$state"
+    if (( current > target )); then echo "$target" > "$panel/brightness"; fi
+elif [[ $ac == 1 && -f $state ]]; then
+    read -r old applied < "$state"
+    if [[ $current == "$applied" && $old != "$applied" ]]; then echo "$old" > "$panel/brightness"; fi
+    unlink "$state"
+fi

@@ -1,0 +1,10 @@
+[Unit]
+Description=Apply G14 battery and cooling settings
+After=asusd.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/lib/g14-cool
+
+[Install]
+WantedBy=multi-user.target
