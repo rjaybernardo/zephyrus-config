@@ -1,5 +1,5 @@
 binds {
-    XF86Launch3 repeat=false hotkey-overlay-title="Fn+F4: Next Aura effect" { spawn "/usr/bin/asusctl" "aura" "effect" "--next-mode"; }
+    XF86Launch3 repeat=false hotkey-overlay-title="Fn+F4: Next Aura effect" { spawn-sh "~/.config/niri/aura-next"; }
 
     // G14 Fn+F9 display switching
     XF86Display repeat=false { spawn-sh "~/.local/bin/g14-display-cycle"; }

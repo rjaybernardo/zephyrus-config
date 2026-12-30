@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -eu
+
+current_mode() {
+    awk -F '[ ,]+' '/^[[:space:]]*current_mode:/ {print $3; exit}' /etc/asusd/aura_19b6.ron
+}
+
+previous=$(current_mode)
+asusctl aura effect --next-mode
+# Allow asusd to finish updating its saved mode.
+for _ in {1..20}; do
+    mode=$(current_mode)
+    if [[ -n $mode && $mode != "$previous" ]]; then
+        case "$mode" in
+            Breathe) mode=Breathing ;;
+            RainbowCycle) mode="Rainbow Cycle" ;;
+            RainbowWave) mode="Rainbow Wave" ;;
+        esac
+        exec noctalia msg osd-show keyboard "$mode"
+    fi
+    sleep 0.05
+done
