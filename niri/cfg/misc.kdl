@@ -27,11 +27,12 @@
     // Allows notification actions and window activation from Noctalia.
     honor-xdg-activation-with-invalid-serial
 
-    // Use the AMD Radeon 780M for Niri rendering.
-    render-drm-device "/dev/dri/by-path/pci-0000:65:00.0-render"
+    // Use shared-memory buffers for GNOME Network Displays.
+    disable-pipewire-dmabuf
 
-    // Don't let Niri open the NVIDIA RTX 4060.
-    ignore-drm-device "/dev/dri/by-path/pci-0000:01:00.0-render"
+    // Let Niri select the primary GPU. The ASUS MUX can route the built-in
+    // display to either GPU, so pinning the renderer or ignoring a GPU here
+    // can leave the session without a usable display after a mode switch.
 }
 
     hotkey-overlay {

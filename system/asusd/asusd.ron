@@ -4,23 +4,30 @@
     disable_nvidia_powerd_on_battery: true,
     ac_command: "/usr/bin/powerprofilesctl set balanced",
     bat_command: "/usr/bin/powerprofilesctl set power-saver",
-    platform_profile_linked_epp: false,
+    platform_profile_linked_epp: true,
     platform_profile_on_battery: Quiet,
     change_platform_profile_on_battery: false,
     platform_profile_on_ac: Balanced,
     change_platform_profile_on_ac: false,
     profile_quiet_epp: Power,
-    profile_balanced_epp: BalancePower,
+    profile_balanced_epp: BalancePerformance,
     profile_custom_epp: Performance,
     profile_performance_epp: Performance,
     ac_profile_tunings: {
-        Balanced: (
-            enabled: false,
-            group: {},
-        ),
         Performance: (
             enabled: false,
             group: {},
+        ),
+        Balanced: (
+            enabled: false,
+            group: {
+                PptPl1Spl: 45,
+                PptPl3Fppt: 65,
+                DgpuTgp: 55,
+                NvDynamicBoost: 5,
+                PptPl2Sppt: 65,
+                NvTempTarget: 75,
+            },
         ),
         Quiet: (
             enabled: false,
@@ -29,6 +36,14 @@
     },
     dc_profile_tunings: {
         Quiet: (
+            enabled: false,
+            group: {},
+        ),
+        Balanced: (
+            enabled: false,
+            group: {},
+        ),
+        Performance: (
             enabled: false,
             group: {},
         ),

@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+set -eu
+tv=HDMI-A-1
+outputs() { niri msg --json outputs; }
+active() { jq -e --arg name "$1" '.[$name].current_mode != null' >/dev/null; }
+if [[ ${1:-} == guard ]]; then
+    sleep 1
+    while state=$(outputs); do
+        if active "$2" <<<"$state"; then exit; fi
+        if ! active "$tv" <<<"$state"; then
+            niri msg output "$2" on
+            exit
+        fi
+        sleep 1
+    done
+    exit
+fi
+exec 9>"$XDG_RUNTIME_DIR/g14-display-cycle.lock"
+flock -n 9 || exit 0
+state=$(outputs)
+panel=$(jq -r 'keys | map(select(startswith("eDP-"))) | first // empty' <<<"$state")
+[[ -n $panel ]] || exit 1
+announce() { notify-send -t 1800 'Display mode' "$1" || true; }
+enable() {
+    niri msg output "$1" on
+    for i in {1..30}; do
+        if outputs | active "$1"; then return 0; fi
+        sleep .1
+    done
+    announce "Could not enable $1"
+    return 1
+}
+run_unit() {
+    systemd-run --user --quiet --collect --setenv=WAYLAND_DISPLAY="$WAYLAND_DISPLAY" --setenv=NIRI_SOCKET="$NIRI_SOCKET" "$@"
+}
+if ! jq -e --arg tv "$tv" 'has($tv)' <<<"$state" >/dev/null; then
+    mode=disconnected
+elif ! active "$panel" <<<"$state"; then
+    mode=laptop
+elif ! active "$tv" <<<"$state"; then
+    mode=mirror
+elif systemctl --user is-active --quiet hdmi-mirror; then
+    mode=extend
+else
+    mode=tv
+fi
+if [[ ${1:-} == next ]]; then echo "$mode"; exit; fi
+case "$mode" in
+    disconnected)
+        enable "$panel"
+        announce 'No HDMI display detected' ;;
+    laptop)
+        enable "$panel"
+        niri msg output "$tv" off
+        announce 'Laptop only' ;;
+    mirror)
+        mirror=$(command -v wl-mirror || true)
+        [[ -x $mirror ]] || mirror="$HOME/.local/bin/wl-mirror"
+        if [[ ! -x $mirror ]]; then announce "Install wl-mirror to mirror the display"; exit 1; fi
+        enable "$tv"
+        run_unit --unit=hdmi-mirror "$mirror" --fullscreen-output "$tv" "$panel"
+        sleep .6
+        niri msg action focus-monitor "$panel"
+        if systemctl --user is-active --quiet hdmi-mirror; then announce 'Mirror'
+        else announce 'Mirror failed. Using extended desktop.'; fi ;;
+    extend)
+        systemctl --user stop hdmi-mirror
+        announce 'Extend' ;;
+    tv)
+        outputs | active "$tv" || exit 1
+        run_unit "$0" guard "$panel"  # Start before disabling the panel.
+        niri msg output "$panel" off
+        announce 'TV only' ;;
+esac

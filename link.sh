@@ -17,6 +17,7 @@ LINKS=(
     "zsh/zshrc:.zshrc"
     "aider/model.settings.yml:.aider.model.settings.yml"
     "niri:.config/niri"
+    "niri/g14-display-cycle:.local/bin/g14-display-cycle"
     "noctalia:.config/noctalia"
     "ghostty/config:.config/ghostty/config"
     "tmux/tmux.conf:.config/tmux/tmux.conf"

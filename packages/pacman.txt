@@ -85,6 +85,7 @@ hwinfo
 inetutils
 iwd
 jfsutils
+jq
 kdenlive
 lapack
 lazygit
@@ -96,6 +97,7 @@ lib32-vulkan-radeon
 libdvdcss
 libgsf
 libinput-tools
+libnotify
 libopenraw
 libreoffice-fresh
 libva-nvidia-driver
@@ -208,6 +210,7 @@ unzip
 upower
 usb_modeswitch
 usbutils
+util-linux
 uv
 vim
 vlc
@@ -217,6 +220,7 @@ vulkan-radeon
 wget
 which
 wireplumber
+wl-mirror
 wpa_supplicant
 xclip
 xdg-user-dirs
