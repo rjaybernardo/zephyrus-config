@@ -24,13 +24,12 @@ binds {
     Mod+B hotkey-overlay-title="Open Blanket: Blanket" { spawn "env" "VK_DRIVER_FILES=/usr/share/vulkan/icd.d/radeon_icd.json" "blanket"; }
     Mod+A hotkey-overlay-title="Open ArtCraft: ArtCraft Launcher" { spawn-sh "f=$(ls -v ~/Applications/artcraft-launcher-*.AppImage 2>/dev/null | tail -n1); [ -n \"$f\" ] && exec \"$f\" || notify-send -a ArtCraft 'ArtCraft launcher not found' 'No artcraft-launcher-*.AppImage in ~/Applications'"; }
     Ctrl+Shift+P hotkey-overlay-title="Screenshot: Select Area" { screenshot; }
-    Print hotkey-overlay-title="Screenshot: Select Area" { screenshot; }
 
 
     // --- Noctalia ---
     Mod+Shift+Return hotkey-overlay-title="Open Wallpaper Selector: noctalia wallpaper toggle" { spawn-sh "noctalia msg panel-toggle wallpaper"; }
     Mod+S            hotkey-overlay-title="Open Control Center: noctalia controlCenter" { spawn-sh "noctalia msg panel-toggle control-center"; }
-    Mod+Shift+S      hotkey-overlay-title="Open Settings: noctalia settings" { spawn-sh "noctalia msg settings-toggle"; }
+    Mod+Shift+S hotkey-overlay-title="Fn+F6: Select Area" { screenshot; }
     Mod+Space        hotkey-overlay-title="Open App Launcher: noctalia launcher" { spawn-sh "noctalia msg panel-toggle launcher"; }
     Mod+ALT+L        hotkey-overlay-title="Lock Screen: noctalia lock" { spawn-sh "noctalia msg session lock"; }
     Mod+Shift+Q      hotkey-overlay-title="Session Menu: noctalia sessionMenu" { spawn-sh "noctalia msg panel-toggle session"; }
